@@ -62,6 +62,7 @@ cd frontend
 npm install
 npm run dev
 ```
+![How it should look](image-1.png)
 
 Then open http://localhost:5173. The Vite dev server proxies `/api` to the backend automatically.
 
@@ -84,6 +85,10 @@ Then open http://localhost:5173. The Vite dev server proxies `/api` to the backe
   date so early in-range days have valid streak signals, caches the raw bars to
   `backend/data/cache/*.csv`, then runs all 8 backtests.
 - `frontend/` — React + TypeScript (Vite) UI with 8 PnL charts (Recharts).
+
+![Sample results](image-2.png)
+
+![Sample results](image-3.png)
 
 ## Limitations
 
