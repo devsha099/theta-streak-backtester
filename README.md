@@ -31,7 +31,7 @@ that backtest*. The other backtests keep their own counters running independentl
 
 
 
-## Prerequisites
+## Prerequisites and Initiation
 
 1. A ThetaData account (the free tier is enough). Sign up at thetadata.net.
 2. **Theta Terminal** running locally and logged in. It exposes the REST API this app calls.
@@ -40,6 +40,9 @@ that backtest*. The other backtests keep their own counters running independentl
    - The legacy **v2** terminal listens on `http://127.0.0.1:25510` — set `THETA_BASE_URL`
      to `http://127.0.0.1:25510/v2` if you run v2 instead.
    - Leave it running while you use the app.
+
+   ![Should show something like this after running ThetaData on terminal with your credentials](image.png)
+
 3. Node.js 18+ (for the built-in `fetch`).
 
 ## Run it
@@ -62,6 +65,7 @@ npm run dev
 
 Then open http://localhost:5173. The Vite dev server proxies `/api` to the backend automatically.
 
+
 ### Configuration
 - `THETA_BASE_URL` — the Theta Terminal URL. Defaults to `http://127.0.0.1:25503/v3` (v3 terminal).
   Set it to `http://127.0.0.1:25510/v2` for the legacy v2 terminal. The client auto-detects v3 vs v2
@@ -81,12 +85,8 @@ Then open http://localhost:5173. The Vite dev server proxies `/api` to the backe
   `backend/data/cache/*.csv`, then runs all 8 backtests.
 - `frontend/` — React + TypeScript (Vite) UI with 8 PnL charts (Recharts).
 
-## Known limitations (v1)
+## Limitations
 
-- **Prices are raw / unadjusted.** A stock split shows up as a large fake "down day" and will create
-  phantom streaks. The price fetch is isolated in `thetadata.ts` so split/dividend adjustment can be
-  dropped in later. Don't fully trust results across a known split until that's added.
+- **Prices are raw / unadjusted.** 
 - **No transaction costs.** Commissions and slippage are assumed to be zero.
-- **Free tier** gives ~1 year of recent EOD history and a 20-requests/minute limit. Each Backtest
-  click is a single request, so you're well within the limit.
-- Fractional shares are used so each trade fully deploys the current equity.
+- **Free tier** gives ~1 year of recent EOD history and a 20-requests/minute limit.
